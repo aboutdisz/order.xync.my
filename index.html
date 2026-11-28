@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYNC - Platform Terpadu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark: #1e3a8a;
+            --dark: #0f172a;
+            --gray-text: #475569;
+            --bg-light: #f8fafc;
+            --green: #10b981;
+            --red: #ef4444;
+            --yellow: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-light); background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px; color: var(--dark); padding-bottom: 50px; -webkit-tap-highlight-color: transparent; }
+        .container { max-width: 480px; margin: 0 auto; background: #ffffff; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.05); position: relative; }
+
+        /* Page System */
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        /* Navbar */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 2px solid var(--dark); background: white; position: sticky; top: 0; z-index: 100; }
+        .logo-area { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: 1px; cursor: pointer; }
+        .logo-icon { width: 35px; height: 35px; background: var(--dark); color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 14px; }
+        
+        .owner-login-btn { border: 2px solid var(--dark); background: white; padding: 5px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.8rem; box-shadow: 2px 2px 0px var(--dark); }
+        .owner-login-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+        .menu-btn { border: 2px solid var(--dark); background: white; padding: 5px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1.2rem; box-shadow: 2px 2px 0px var(--dark); transition: 0.1s; }
+        .menu-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+        
+        /* BADGE SERVER ONLINE */
+        .server-online-badge { display: inline-flex; align-items: center; gap: 6px; background: #dcfce3; color: #166534; border: 2px solid var(--green); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 15px; box-shadow: 2px 2px 0px rgba(16, 185, 129, 0.3); }
+        .server-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: blink 1.5s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        /* Trust Badge */
+        .trust-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-blue); color: white; border: 2px solid var(--dark); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; margin-left: 5px; box-shadow: 2px 2px 0px var(--dark); }
+
+        .mobile-menu { display: none; position: absolute; top: 70px; right: 20px; background: white; border: 2px solid var(--dark); border-radius: 12px; box-shadow: 4px 4px 0px var(--dark); width: 200px; z-index: 99; flex-direction: column; overflow: hidden; }
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a { padding: 12px 20px; text-decoration: none; color: var(--dark); font-weight: 700; font-size: 0.9rem; border-bottom: 2px solid var(--dark); }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .mobile-menu a:active { background: #f1f5f9; }
+
+        /* Global Button */
+        .btn { padding: 14px; border-radius: 10px; font-weight: 700; text-align: center; text-decoration: none; font-size: 0.9rem; border: 2px solid var(--dark); box-shadow: 3px 3px 0px var(--dark); transition: all 0.1s; cursor: pointer; display: block; background: white; color: var(--dark); width: 100%; margin-bottom: 10px;}
+        .btn:active { transform: translate(3px, 3px); box-shadow: 0px 0px 0px var(--dark); }
+        .btn-primary { background: var(--primary-blue); color: white; }
+        .btn-danger { background: var(--red); color: white; }
+        .btn-success { background: var(--green); color: white; }
+        
+        .btn-sm { padding: 10px; font-size: 0.85rem; border-radius: 8px; margin-bottom: 8px;}
+
+        /* HERO & FITUR UTAMA */
+        .hero { padding: 40px 20px 20px; text-align: center; }
+        .badge-outline { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--dark); padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 20px; background: white; }
+        .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
+        .hero h1 { font-size: 2.2rem; line-height: 1.1; margin-bottom: 15px; font-weight: 800; }
+        .hero h1 span { color: var(--primary-blue); }
+        .hero p { font-size: 0.9rem; color: var(--gray-text); line-height: 1.5; margin-bottom: 25px; padding: 0 10px; }
+        .btn-group { display: flex; gap: 10px; margin-bottom: 30px; }
+
+        .feature-list { display: flex; flex-direction: column; gap: 15px; padding: 0 20px; margin-bottom: 30px; }
+        .feature-card { border: 2px solid var(--dark); border-radius: 12px; padding: 15px 20px; background: white; box-shadow: 3px 3px 0px var(--dark); }
+        .feature-card h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .feature-card p { font-size: 0.8rem; color: var(--gray-text); font-weight: 600; }
+
+        .terminal-box { margin: 0 20px 30px; background: var(--dark); border-radius: 12px; padding: 15px; color: white; border: 2px solid var(--dark); box-shadow: 3px 3px 0px rgba(0,0,0,0.2); }
+        .term-header { display: flex; align-items: center; margin-bottom: 15px; font-size: 0.7rem; color: #94a3b8; }
+        .term-dots { display: flex; gap: 5px; margin-right: 15px; }
+        .term-dots span { width: 10px; height: 10px; border-radius: 50%; }
+        .term-dots span:nth-child(1) { background: #ef4444; }
+        .term-dots span:nth-child(2) { background: #f59e0b; }
+        .term-dots span:nth-child(3) { background: #10b981; }
+        .term-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px; font-family: monospace; }
+        .term-row span:last-child { color: var(--green); }
+        .term-log { background: #020617; padding: 10px; border-radius: 8px; font-family: monospace; font-size: 0.7rem; color: #10b981; margin-top: 10px; line-height: 1.4; }
+        .term-log div:nth-child(2) { color: #38bdf8; }
+        .term-log div:nth-child(3) { color: #f59e0b; }
+
+        .pricing-section { padding: 40px 20px; text-align: center; border-top: 2px solid var(--dark); }
+        .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; }
+        .pricing-grid { display: flex; flex-direction: column; gap: 20px; margin-top: 25px; }
+        .price-card { border: 2px solid var(--dark); border-radius: 16px; background: white; box-shadow: 4px 4px 0px var(--dark); overflow: hidden; text-align: left; }
+        .price-header { padding: 15px 20px; border-bottom: 2px solid var(--dark); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; background: #f1f5f9; }
+        .price-header.vip { background: #fef2f2; color: #991b1b; }
+        .price-body { padding: 20px; }
+        .price-body h3 { font-size: 1.4rem; margin-bottom: 5px; }
+        .price-amount { border: 2px dashed #cbd5e1; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+        .price-amount h2 { font-size: 2rem; display: inline; }
+        .price-amount span { font-size: 0.9rem; color: var(--gray-text); font-weight: 600; }
+        .features { list-style: none; margin-bottom: 20px; }
+        .features li { font-size: 0.85rem; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; color: var(--gray-text); font-weight: 500; }
+        .features li::before { content: "✓"; color: var(--green); font-weight: bold; background: #dcfce3; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 0.7rem; flex-shrink: 0; }
+
+        .custom-slider-box { border: 2px solid var(--dark); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+        .slider-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 15px; }
+        .slider-header span:last-child { color: var(--primary-blue); }
+        .slider-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .btn-slider { width: 30px; height: 30px; border: 2px solid var(--dark); background: white; border-radius: 6px; font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 1px 1px 0px var(--dark); }
+        .btn-slider:active { transform: translate(1px, 1px); box-shadow: 0px 0px 0px var(--dark); }
+        .slider-track { flex: 1; height: 6px; background: #e2e8f0; border-radius: 10px; position: relative; }
+        .slider-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--primary-blue); border-radius: 10px; width: 0%; }
+        .slider-thumb { position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%); width: 16px; height: 16px; background: var(--primary-blue); border-radius: 50%; }
+        .slider-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--gray-text); }
+
+        .faq-section { padding: 40px 20px; text-align: center; border-top: 2px solid var(--dark); }
+        .faq-item { border: 2px solid var(--dark); border-radius: 12px; margin-bottom: 15px; background: white; box-shadow: 3px 3px 0px var(--dark); overflow: hidden; text-align: left; }
+        .faq-question { padding: 15px 20px; font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: white; }
+        .faq-question span.plus { font-size: 1.2rem; font-weight: bold; color: var(--primary-blue); transition: transform 0.3s; }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease; background: #f8fafc; border-top: 1px solid transparent; font-size: 0.85rem; color: var(--gray-text); line-height: 1.5; }
+        .faq-item.active .faq-answer { max-height: 420px; padding: 15px 20px; border-top-color: #e2e8f0; }
+        .faq-item.active .faq-question span.plus { transform: rotate(45deg); }
+
+        .download-section { padding: 40px 20px; border-top: 2px solid var(--dark); }
+        .download-card { border: 2px solid var(--dark); border-radius: 16px; background: white; box-shadow: 4px 4px 0px var(--dark); padding: 25px; text-align: left; }
+        .download-card h2 { font-size: 1.8rem; margin-bottom: 10px; line-height: 1.1; }
+        .guide-box { border: 2px solid var(--dark); border-radius: 12px; padding: 15px; background: #f8fafc; margin-top: 20px; }
+        .guide-box h4 { margin-bottom: 10px; font-size: 0.9rem; }
+        .guide-box ol { padding-left: 20px; font-size: 0.85rem; color: var(--gray-text); line-height: 1.6; }
+
+        .footer { padding: 40px 20px; border-top: 2px solid var(--dark); background: white; }
+        .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px; }
+        .footer p { font-size: 0.85rem; color: var(--gray-text); margin-bottom: 25px; line-height: 1.5; }
+        .footer h4 { font-size: 0.9rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-links { list-style: none; margin-bottom: 25px; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { text-decoration: none; color: var(--gray-text); font-size: 0.9rem; font-weight: 600; }
+        .copyright { text-align: center; font-size: 0.75rem; color: #94a3b8; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+
+        /* Modal & Form */
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 1000; }
+        .modal-content { background: white; border-radius: 16px; padding: 20px; width: 100%; max-width: 380px; border: 2px solid var(--dark); box-shadow: 6px 6px 0px var(--dark); max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .close-btn { background: white; border: 2px solid var(--dark); border-radius: 8px; width: 30px; height: 30px; font-weight: bold; cursor: pointer; box-shadow: 2px 2px 0px var(--dark); display: flex; align-items: center; justify-content: center; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 12px; border: 2px solid var(--dark); border-radius: 8px; font-size: 0.9rem; outline: none; }
+        .form-group input:focus { border-color: var(--primary-blue); }
+        .qris-img-container { border: 2px solid var(--dark); border-radius: 12px; padding: 10px; margin-bottom: 15px; text-align: center; background: white; }
+
+        /* --- STYLE DASHBOARD OWNER --- */
+        .owner-header { background: var(--dark); color: white; padding: 20px; text-align: center; border-bottom: 2px solid var(--dark); }
+        .owner-header h1 { font-size: 1.5rem; margin-bottom: 5px; }
+        .owner-stats { display: flex; justify-content: space-around; margin-top: 15px; }
+        .stat-box { text-align: center; }
+        .stat-box h3 { font-size: 1.2rem; color: var(--green); }
+        .stat-box p { font-size: 0.7rem; color: #cbd5e1; }
+        
+        .owner-tabs { display: flex; border-bottom: 2px solid var(--dark); background: white; overflow-x: auto; }
+        .owner-tab { flex: 1; min-width: 105px; text-align: center; padding: 12px 8px; font-weight: 700; cursor: pointer; font-size: 0.8rem; line-height: 1.35; }
+        .owner-tab.active { background: var(--bg-light); border-bottom: 4px solid var(--primary-blue); }
+        
+        .tab-content { display: none; padding: 20px; }
+        .tab-content.active { display: block; }
+
+        .order-item { border: 2px solid var(--dark); border-radius: 12px; padding: 15px; margin-bottom: 15px; background: white; box-shadow: 3px 3px 0px var(--dark); position: relative; }
+        .order-item h4 { margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .order-item p { font-size: 0.85rem; color: var(--gray-text); margin-bottom: 5px; }
+        .action-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .action-btns .btn { margin-bottom: 0; padding: 10px; font-size: 0.8rem; }
+        
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; border: 1px solid var(--dark); }
+        .status-pending { background: #fef08a; color: #854d0e; }
+        .status-approved { background: #dcfce3; color: #166534; }
+        .status-rejected { background: #fecaca; color: #991b1b; }
+
+        /* Fitur Mata Password */
+        .pass-container { display: flex; align-items: center; gap: 10px; background: #f1f5f9; border: 2px solid var(--dark); padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+        .pass-text { font-family: monospace; font-weight: bold; font-size: 1rem; flex: 1; letter-spacing: 2px;}
+        .eye-btn { background: none; border: none; cursor: pointer; font-size: 1.2rem; }
+
+        /* Custom Alert */
+        .custom-alert-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 2000; }
+        .custom-alert-box { background: white; padding: 20px; border-radius: 12px; border: 2px solid var(--dark); box-shadow: 4px 4px 0px var(--dark); text-align: center; max-width: 300px; width: 100%; }
+        .custom-alert-box h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .custom-alert-box p { font-size: 0.9rem; color: var(--gray-text); margin-bottom: 20px; }
+
+        /* Notifikasi 3D User */
+        .notif-3d { border: 2px solid var(--dark); border-radius: 12px; padding: 20px; margin: 15px 0; box-shadow: 5px 5px 0px var(--dark); text-align: center; animation: popIn 0.5s; }
+        .notif-3d.wait { background: #fef08a; color: #854d0e; }
+        .notif-3d.success { background: #dcfce3; color: #166534; }
+        .notif-3d.reject { background: #fecaca; color: #991b1b; }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        .notif-3d h2 { font-size: 1.3rem; margin-bottom: 10px; text-transform: uppercase; }
+        .notif-3d p { font-size: 0.9rem; margin-bottom: 10px; font-weight: 600; }
+
+        /* Tipe Pembayaran Radio */
+        .pay-options { display: flex; gap: 10px; margin-top: 5px; }
+        .pay-option { flex: 1; border: 2px solid var(--dark); padding: 10px; border-radius: 8px; text-align: center; cursor: pointer; font-weight: bold; font-size: 0.85rem; background: white; box-shadow: 2px 2px 0px var(--dark); }
+        .pay-option input { display: none; }
+        .pay-option.selected { background: #dcfce3; border-color: var(--green); }
+        
+        /* Style khusus baris total */
+        .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: bold; }
+        .sisa-dp-row { display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: var(--red); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ========================================== -->
+    <!-- ========== HALAMAN USER (UTAMA) ========== -->
+    <!-- ========================================== -->
+    <div id="userPage" class="page-section active">
+        <nav class="navbar">
+            <div class="logo-area" onclick="showPage('userPage')">
+                <div class="logo-icon">X</div> XYNC
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="owner-login-btn" onclick="showPage('ownerLoginPage')">Owner</button>
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+            
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#hero" onclick="toggleMenu()">Beranda & Fitur</a>
+                <a href="#pricing" onclick="toggleMenu()">Daftar Lisensi</a>
+                <a href="#faq" onclick="toggleMenu()">FAQ / Bantuan</a>
+                <a href="#download" onclick="toggleMenu()">Unduh APK</a>
+                <a href="#support" onclick="toggleMenu()">Kontak Support</a>
+            </div>
+        </nav>
+
+        <section class="hero" id="hero">
+            <div style="text-align: center;">
+                <div class="server-online-badge">
+                    <div class="server-dot"></div>
+                    SERVER ONLINE
+                </div>
+                <span class="trust-badge">🛡️ WEB TERPERCAYA</span>
+            </div>
+
+            <div class="badge-outline">
+                <div class="dot"></div> XYNC Ecosystem • AI & System Automation
+            </div>
+            <h1>Platform Terpadu<br><span>APK XYNC</span> untuk<br>Android.</h1>
+            <p>Kombinasi lengkap kecerdasan buatan (AI Pintar) dengan function terbaru yang selalu update dan aplikasi otomasi sistem & tools Android. Seluruh function telah diuji coba aktif.</p>
+            <div class="btn-group">
+                <a href="#pricing" class="btn btn-primary">Pilih Lisensi</a>
+                <a href="#download" class="btn">Unduh APK</a>
+            </div>
+        </section>
+
+        <section class="feature-list">
+            <div class="feature-card">
+                <h3>AI Pintar & Panel</h3>
+                <p>Asisten cerdas & panel otomatis</p>
+            </div>
+            <div class="feature-card">
+                <h3>Tools Gateway</h3>
+                <p>Live screen & Builder</p>
+            </div>
+            <div class="feature-card">
+                <h3>Sistem Online</h3>
+                <p>Terhubung server 24/7</p>
+            </div>
+        </section>
+
+        <div class="terminal-box">
+            <div class="term-header">
+                <div class="term-dots"><span></span><span></span><span></span></div>
+                xync-core // AI_SYSTEM_SUITE
+            </div>
+            <div class="term-row"><span>AI Panel</span><span>ACTIVE & SELALU UPDATE</span></div>
+            <div class="term-row"><span>Tools Gateway</span><span>CONNECTED (SG Server & Builder)</span></div>
+            <div class="term-row"><span>Sistem Status</span><span style="color: #38bdf8;">ONLINE (Server 24/7)</span></div>
+            <div class="term-log">
+                <div>> [AI] Function AI pintar aktif: siap digunakan untuk ulangan/ujian.</div>
+                <div>> [SYNC] Service monitoring display sync active.</div>
+                <div>> [CORE] Dual engine bridge: Master VPS <--> Android native.</div>
+            </div>
+        </div>
+
+        <section class="pricing-section" id="pricing">
+            <div class="badge-outline">Katalog Resmi</div>
+            <h2 class="section-title">Pilihan Paket & Lisensi</h2>
+            <p style="font-size: 0.85rem; color: var(--gray-text); margin-bottom: 20px;">Pilih durasi akses sesuai kebutuhan Anda. Pembayaran QRIS manual diverifikasi oleh Admin.</p>
+            
+            <div class="pricing-grid">
+                <!-- Member Harian Custom -->
+                <div class="price-card">
+                    <div class="price-header" style="background:#e0f2fe;color:var(--primary-dark);">
+                        <span>MEMBER HARIAN</span>
+                        <span style="border:1px solid var(--dark);padding:2px 8px;border-radius:4px;font-size:.7rem;">Custom</span>
+                    </div>
+                    <div class="price-body">
+                        <h3>Member Harian</h3>
+                        <p style="font-size:.85rem;color:var(--gray-text);margin:8px 0;">Rp 2.000 per hari</p>
+                        <div class="custom-slider-box">
+                            <div class="slider-header"><span>Durasi:</span><span id="durationLabel">1 Hari</span></div>
+                            <div class="slider-controls">
+                                <button class="btn-slider" onclick="updateDuration(-1)" aria-label="Kurangi hari">−</button>
+                                <div class="slider-track"><div class="slider-fill" id="sliderFill"></div><div class="slider-thumb" id="sliderThumb"></div></div>
+                                <button class="btn-slider" onclick="updateDuration(1)" aria-label="Tambah hari">+</button>
+                            </div>
+                            <div class="slider-labels"><span>1 hari</span><span>6 hari</span></div>
+                        </div>
+                        <div class="price-amount"><h2 id="customPrice">Rp 2.000</h2><span id="customPriceDays">/1 hari</span></div>
+                        <button class="btn btn-primary" onclick="orderCustomDaily()">Pilih Lisensi</button>
+                    </div>
+                </div>
+
+                <!-- 1 Month -->
+                <div class="price-card">
+                    <div class="price-header" style="background:#e0f2fe;color:var(--primary-dark);"><span>MEMBER</span><span style="border:1px solid var(--dark);padding:2px 8px;border-radius:4px;font-size:.7rem;">30 Hari</span></div>
+                    <div class="price-body">
+                        <h3>1 Month</h3>
+                        <div class="price-amount"><h2>Rp 20.000</h2><span>/30h</span></div>
+                        <button class="btn btn-primary" onclick="openOrderModal('1 Month', 'Rp 20.000', false)">Pilih Lisensi</button>
+                    </div>
+                </div>
+
+                <!-- Full Update -->
+                <div class="price-card">
+                    <div class="price-header"><span>MEMBER</span><span style="border:1px solid var(--dark);padding:2px 8px;border-radius:4px;font-size:.7rem;">Full Update</span></div>
+                    <div class="price-body">
+                        <h3>Full Update</h3>
+                        <div class="price-amount"><h2>Rp 35.000</h2><span>/full update</span></div>
+                        <ul class="features"><li>Akses penuh ke semua update</li></ul>
+                        <button class="btn btn-primary" onclick="openOrderModal('Full Update', 'Rp 35.000', true)">Pilih Lisensi</button>
+                    </div>
+                </div>
+
+                <!-- VIP -->
+                <div class="price-card">
+                    <div class="price-header vip"><span>VIP</span><span style="border:1px solid #991b1b;padding:2px 8px;border-radius:4px;font-size:.7rem;">VIP Access</span></div>
+                    <div class="price-body">
+                        <h3>Member VIP</h3>
+                        <div class="price-amount"><h2>Rp 50.000</h2><span>/VIP</span></div>
+                        <ul class="features"><li>Akses paket VIP</li></ul>
+                        <button class="btn btn-primary" onclick="openOrderModal('Member VIP', 'Rp 50.000', true)">Pilih Lisensi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq">
+            <div class="badge-outline">Tanya Jawab</div>
+            <h2 class="section-title">Pertanyaan Umum</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Bagaimana cara kerja verifikasi pembayaran manual?
+                    <span class="plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Setelah Anda scan QRIS dan transfer, klik tombol "Kirim Bukti Transfer" di halaman pembayaran. Anda akan diarahkan ke Telegram/Instagram Admin. Kirimkan screenshot bukti transfer Anda, lalu Admin akan meng-Approve akun Anda secara manual.
+                </div>
+            </div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Berapa lama proses persetujuan pesanan?<span class="plus">+</span></div><div class="faq-answer">Pesanan diperiksa Owner secara manual. Waktu persetujuan dapat berbeda, jadi pastikan bukti pembayaran sudah dikirim ke kontak Admin.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Bagaimana cara memilih lisensi?<span class="plus">+</span></div><div class="faq-answer">Pilih paket yang tersedia, tentukan durasi jika memilih Member Harian, lalu lanjutkan ke pembayaran dan kirim bukti transfer.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Apa perbedaan paket Member Harian, 1 Month, Full Update, dan VIP?<span class="plus">+</span></div><div class="faq-answer">Member Harian dapat dipilih durasinya. 1 Month berlaku 30 hari. Full Update memberikan akses penuh ke semua update terbaru. Paket VIP memiliki akses eksklusif sesuai fitur VIP yang tersedia.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Di mana saya mengirim bukti pembayaran?<span class="plus">+</span></div><div class="faq-answer">Setelah lanjut pembayaran, pilih Telegram atau Instagram untuk menghubungi Admin dan kirim bukti transfer.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Apakah akun boleh dibagikan ke orang lain?<span class="plus">+</span></div><div class="faq-answer">Jangan bagikan data akun kepada orang lain. Jika akun bermasalah setelah dibagikan, Owner tidak menjamin pemulihan akses.</div></div>
+        </section>
+
+        <section class="download-section" id="download">
+            <div class="download-card">
+                <h2>Unduh Berkas APK Resmi</h2>
+                <p>Kompatibel untuk Android versi 8.0 ke atas dengan arsitektur ARM64.</p>
+                <a href="#" class="btn btn-primary" style="margin-bottom: 10px;">Unduh via Telegram Support</a>
+                <a href="https://github.com/aboutdisz" target="_blank" class="btn">Lihat di GitHub</a>
+                <div class="guide-box">
+                    <h4>Panduan Singkat Instalasi:</h4>
+                    <ol>
+                        <li>Aktifkan opsi "Sumber Tidak Dikenal" pada pengaturan perangkat.</li>
+                        <li>Buka berkas apk yang telah selesai diunduh.</li>
+                        <li>Pilih Pasang / Install dan tunggu hingga proses selesai.</li>
+                        <li>Buka aplikasi XYNC dan masuk dengan akun yang telah dibuat.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-brand">
+                <div class="logo-icon">X</div> XYNC
+            </div>
+            <p>Platform sistem automasi dan server lokal di Android. Solusi mandiri untuk AI pintar dan integrasi sistem online berkinerja tinggi.</p>
+            <h4 id="support">Bantuan & Dukungan</h4>
+            <ul class="footer-links">
+                <li><a href="https://t.me/alwaysdis" target="_blank">Telegram Support Resmi</a></li>
+                <li><a href="https://instagram.com/panggildisz" target="_blank">Instagram Support Resmi</a></li>
+                <li><a href="https://github.com/aboutdisz" target="_blank">GitHub Release Resmi</a></li>
+            </ul>
+            <div class="copyright">
+                &copy; 2026 XYNC Ecosystem. Seluruh hak cipta dilindungi.
+            </div>
+        </footer>
+    </div>
+
+    <div id="ownerLoginPage" class="page-section">
+        <nav class="navbar">
+            <div class="logo-area" onclick="showPage('userPage')">
+                <div class="logo-icon">X</div> XYNC
+            </div>
+            <button class="owner-login-btn" onclick="showPage('userPage')">Kembali</button>
+        </nav>
+        
+        <div style="padding: 40px 20px;">
+            <h2 style="text-align: center; margin-bottom: 20px;">Login Owner</h2>
+            <div class="form-group">
+                <label>EMAIL OWNER:</label>
+                <input type="email" id="ownerEmail" placeholder="Masukkan email...">
+            </div>
+            <div class="form-group">
+                <label>PASSWORD:</label>
+                <input type="password" id="ownerPass" placeholder="Masukkan password...">
+            </div>
+            <button class="btn btn-primary" onclick="loginOwner()">Masuk Dashboard</button>
+        </div>
+    </div>
+
+    <div id="ownerDashboardPage" class="page-section">
+        <div class="owner-header">
+            <h1>Dashboard Owner</h1>
+            <p>XYNC Control Panel</p>
+            <div class="owner-stats">
+                <div class="stat-box">
+                    <h3 id="statTotal">0</h3>
+                    <p>Total Transaksi</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="statPending" style="color: #f59e0b;">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="statIncome" style="color: #10b981;">Rp 0</h3>
+                    <p>Pendapatan</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="owner-tabs">
+            <div class="owner-tab active" onclick="switchOwnerTab('tabMasuk', this)"><span>📥</span><br>Pesanan Masuk</div>
+            <div class="owner-tab" onclick="switchOwnerTab('tabRiwayat', this)"><span>📋</span><br>Riwayat Akun</div>
+            <div class="owner-tab" onclick="showPage('userPage')"><span>🏠</span><br>Website</div>
+        </div>
+
+        <div id="tabMasuk" class="tab-content active">
+            <div id="listPesananMasuk">
+            </div>
+        </div>
+
+        <div id="tabRiwayat" class="tab-content">
+            <div id="listRiwayat">
+            </div>
+        </div>
+
+        <div style="padding: 0 20px 20px;">
+            <button class="btn btn-primary" onclick="showPage('userPage')">Keluar (Tetap Login)</button>
+            <button class="btn btn-danger" onclick="ownerLogout()">Logout Owner</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= MODAL FORM PEMESANAN ================= -->
+<div class="modal-overlay" id="orderModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Form Pembuatan Akun</h2>
+            <button class="close-btn" onclick="closeModal('orderModal')">×</button>
+        </div>
+        <div class="form-group" style="margin-top: 15px;">
+            <label>PAKET PILIHAN</label>
+            <div style="display: flex; justify-content: space-between; border: 2px solid var(--dark); padding: 12px; border-radius: 8px; background: #f8fafc; margin-bottom: 10px;">
+                <strong id="modal-package-name">Member 1 Hari</strong>
+                <span id="modal-package-price" style="color: var(--primary-blue); font-weight: bold;">Rp 2.000</span>
+            </div>
+        </div>
+
+        <div class="form-group" id="payment-type-group" style="display: none;">
+            <label>TIPE PEMBAYARAN:</label>
+            <div class="pay-options">
+                <label class="pay-option selected" id="lbl-pay-full" onclick="selectPayType('full')">
+                    <input type="radio" name="payType" value="full" checked> Bayar Full
+                </label>
+                <label class="pay-option" id="lbl-pay-dp" onclick="selectPayType('dp')">
+                    <input type="radio" name="payType" value="dp"> DP (Setengah)
+                </label>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--red); margin-top: 5px;" id="dp-warning" style="display:none;">*Sisa pembayaran dilunasi saat pengaktifan.</p>
+        </div>
+
+        <div class="form-group">
+            <label>USERNAME BARU (BUAT LOGIN APK):</label>
+            <input type="text" id="inputUsername" placeholder="contoh: disz">
+        </div>
+        <div class="form-group">
+            <label>PASSWORD BARU:</label>
+            <input type="password" id="inputPassword" placeholder="Minimal 6 karakter">
+        </div>
+        <button class="btn btn-primary" onclick="proceedToQRIS()">Lanjutkan ke Pembayaran</button>
+    </div>
+</div>
+
+<!-- ================= MODAL QRIS MANUAL ================= -->
+<div class="modal-overlay" id="paymentModal">
+    <div class="modal-content" style="padding: 20px;">
+        <div class="modal-header">
+            <h2>Pembayaran QRIS</h2>
+            <button class="close-btn" onclick="closeModal('paymentModal')">×</button>
+        </div>
+        
+        <div class="qris-img-container">
+            <img id="gambarQRIS" src="https://files.catbox.moe/x2nohy.jpg" alt="QRIS" style="width: 100%; max-width: 250px; display: block; margin: 0 auto; border: 1px solid #ccc;">
+        </div>
+
+        <a href="https://files.catbox.moe/x2nohy.jpg" download="QRIS_XYNC.jpg" class="btn btn-success btn-sm" style="display: block; text-align: center; text-decoration: none; line-height: 1.5;">Simpan & Download QRIS</a>
+
+        <div style="margin: 15px 0; font-size: 0.9rem; background: #f8fafc; padding: 10px; border: 2px dashed var(--dark); border-radius: 8px;">
+            <p style="margin-bottom: 5px; font-weight: bold; color: var(--dark);">Detail Akun yang Dibuat:</p>
+            <p><strong>Username:</strong> <span id="payUsernameDisplay" style="color: var(--primary-blue);">-</span></p>
+            <p><strong>Password:</strong> <span id="payPasswordDisplay" style="color: var(--primary-blue);">-</span></p>
+            <p><strong>Tipe Bayar:</strong> <span id="payTypeDisplay" style="color: var(--primary-blue); font-weight: bold;">Full</span></p>
+        </div>
+
+        <div style="border-top: 1px dashed #ccc; padding-top: 10px; margin-bottom: 5px;">
+            <div class="total-row">
+                <span>Total Tagihan:</span>
+                <span id="qrisTotalPrice" style="color: var(--primary-blue); font-size: 1.2rem;">Rp 2.000</span>
+            </div>
+            <div class="sisa-dp-row" id="rowSisaDP" style="display: none;">
+                <span>Sisa Pelunasan:</span>
+                <span id="qrisSisaPrice">Rp 0</span>
+            </div>
+        </div>
+
+        <p style="font-size: 0.8rem; color: var(--red); text-align: center; font-weight: 700; margin-bottom: 15px; margin-top: 15px;">
+            ⚠️ Tunggu Owner Setujui, JANGAN SPAM CHAT!!
+        </p>
+
+        <button class="btn btn-primary btn-sm" onclick="openBuktiModal()">Kirim Bukti Transfer</button>
+        
+        <button class="btn btn-danger btn-sm" onclick="closeModal('paymentModal')">Batalkan</button>
+    </div>
+</div>
+
+<!-- ================= MODAL PILIHAN BUKTI ================= -->
+<div class="modal-overlay" id="buktiModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Pilih Metode</h2>
+            <button class="close-btn" onclick="closeModal('buktiModal')">×</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--gray-text); margin-bottom: 20px; text-align: center;">
+            Silakan pilih platform untuk mengirim screenshot bukti transfer ke Admin.
+        </p>
+        
+        <button class="btn btn-primary btn-sm" onclick="kirimBukti('Telegram')">Kirim via Telegram</button>
+        <button class="btn" style="background: #E1306C; color: white; border-color: var(--dark); margin-bottom: 8px; padding: 10px; font-size: 0.85rem; border-radius: 8px;" onclick="kirimBukti('Instagram')">Kirim via Instagram</button>
+        <button class="btn btn-sm" onclick="closeModal('buktiModal')">Batal</button>
+    </div>
+</div>
+
+<!-- ================= MODAL TAMPILAN 3D USER (STATUS) ================= -->
+<div class="modal-overlay" id="statusUserModal" style="background: rgba(0,0,0,0.85);">
+    <div class="modal-content" style="padding: 0; background: transparent; border: none; box-shadow: none;">
+        <div id="statusUserContent">
+        </div>
+        <button class="btn btn-primary" onclick="closeStatusUserModal()" style="margin-top: 15px;">Tutup</button>
+    </div>
+</div>
+
+<!-- ================= MODAL ALASAN TOLAK (OWNER) ================= -->
+<div class="modal-overlay" id="rejectModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Alasan Penolakan</h2>
+            <button class="close-btn" onclick="closeModal('rejectModal')">×</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--gray-text); margin-bottom: 15px;">Masukkan alasan kenapa pesanan ini ditolak. Alasan ini akan muncul di layar User.</p>
+        <div class="form-group">
+            <input type="text" id="inputAlasanTolak" placeholder="Contoh: Bukti transfer tidak valid / Palsu">
+        </div>
+        <button class="btn btn-danger" onclick="prosesTolak()">Kirim Alasan & Tolak</button>
+    </div>
+</div>
+
+<!-- CUSTOM ALERT -->
+<div class="custom-alert-overlay" id="customAlert">
+    <div class="custom-alert-box">
+        <h3 id="alertTitle">Informasi</h3>
+        <p id="alertMessage">Pesan alert disini.</p>
+        <button class="btn btn-primary" onclick="closeAlert()">Oke</button>
+    </div>
+</div>
+
+<script>
+    const OWNER_EMAIL = "aboutdisz@gmail.com";
+    const OWNER_PASS = "allaboutdisz1";
+    
+    let ordersDB = safeLoadOrders();
+    function safeLoadOrders() { try { const data = JSON.parse(localStorage.getItem('xync_orders') || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
+    function saveOrders() { localStorage.setItem('xync_orders', JSON.stringify(ordersDB)); }
+    let currentOrderId = null; 
+    let rejectTargetId = null; 
+
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'xync_orders' || e.key === null) {
+            ordersDB = safeLoadOrders();
+            if (document.getElementById('ownerDashboardPage').classList.contains('active')) {
+                renderOrders();
+            }
+            if (currentOrderId !== null) {
+                checkUserStatus();
+            }
+        }
+    });
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page-section').forEach(page => page.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        
+        if(pageId === 'ownerDashboardPage') {
+            if ("Notification" in window && Notification.permission !== "granted") {
+                Notification.requestPermission();
+            }
+            renderOrders();
+        }
+    }
+
+    function loginOwner() {
+        const email = document.getElementById('ownerEmail').value;
+        const pass = document.getElementById('ownerPass').value;
+
+        if(email === OWNER_EMAIL && pass === OWNER_PASS) {
+            localStorage.setItem('xync_owner_remembered', '1');
+            showPage('ownerDashboardPage');
+            document.getElementById('ownerEmail').value = '';
+            document.getElementById('ownerPass').value = '';
+        } else {
+            showAlert('Akses Ditolak', 'Email atau Password Owner salah!');
+        }
+    }
+
+    let customDailyDays = 1;
+    function updateDuration(change) {
+        customDailyDays = Math.max(1, Math.min(6, customDailyDays + change));
+        const price = customDailyDays * 2000;
+        const pct = ((customDailyDays - 1) / 5) * 100;
+        const label = document.getElementById('durationLabel');
+        const priceEl = document.getElementById('customPrice');
+        const daysEl = document.getElementById('customPriceDays');
+        const fill = document.getElementById('sliderFill');
+        const thumb = document.getElementById('sliderThumb');
+        if (label) label.textContent = customDailyDays + ' Hari';
+        if (priceEl) priceEl.textContent = 'Rp ' + price.toLocaleString('id-ID');
+        if (daysEl) daysEl.textContent = '/' + customDailyDays + ' hari';
+        if (fill) fill.style.width = pct + '%';
+        if (thumb) thumb.style.left = pct + '%';
+    }
+    function orderCustomDaily() {
+        const price = customDailyDays * 2000;
+        openOrderModal('Member Harian ' + customDailyDays + ' Hari', 'Rp ' + price.toLocaleString('id-ID'), false);
+    }
+
+    const orderModal = document.getElementById('orderModal');
+    const paymentModal = document.getElementById('paymentModal');
+    let selectedPackageName = "";
+    let selectedPackagePrice = "";
+    let selectedPackagePriceRaw = 0; 
+    let selectedPayType = "full"; 
+    let currentUsername = "";
+    let currentPassword = ""; 
+
+    function openOrderModal(name, price, allowDP) {
+        document.getElementById('modal-package-name').innerText = name;
+        document.getElementById('modal-package-price').innerText = price;
+        selectedPackageName = name;
+        selectedPackagePrice = price;
+        selectedPackagePriceRaw = parseInt(price.replace(/[^0-9]/g, ''));
+        
+        const payGroup = document.getElementById('payment-type-group');
+        if (allowDP) {
+            payGroup.style.display = 'block';
+            selectPayType('full');
+        } else {
+            payGroup.style.display = 'none';
+            selectedPayType = 'full';
+            document.getElementById('lbl-pay-full').classList.add('selected');
+            document.getElementById('lbl-pay-dp').classList.remove('selected');
+            document.getElementById('dp-warning').style.display = 'none';
+        }
+
+        orderModal.style.display = 'flex';
+    }
+
+    function selectPayType(type) {
+        selectedPayType = type;
+        const priceEl = document.getElementById('modal-package-price');
+        
+        if (type === 'full') {
+            document.getElementById('lbl-pay-full').classList.add('selected');
+            document.getElementById('lbl-pay-dp').classList.remove('selected');
+            document.getElementById('dp-warning').style.display = 'none';
+            priceEl.innerText = 'Rp ' + selectedPackagePriceRaw.toLocaleString('id-ID');
+        } else {
+            document.getElementById('lbl-pay-dp').classList.add('selected');
+            document.getElementById('lbl-pay-full').classList.remove('selected');
+            document.getElementById('dp-warning').style.display = 'block';
+            let hargaDP = Math.floor(selectedPackagePriceRaw / 2);
+            priceEl.innerText = 'Rp ' + hargaDP.toLocaleString('id-ID') + ' (DP)';
+        }
+    }
+
+    function proceedToQRIS() {
+        const username = document.getElementById('inputUsername').value;
+        const password = document.getElementById('inputPassword').value;
+        if(!username || !password) { showAlert('Peringatan', 'Username & Password wajib diisi!'); return; }
+        
+        currentUsername = username;
+        currentPassword = password;
+
+        let nominalAsli = selectedPackagePriceRaw;
+        let nominalTagihan = nominalAsli;
+        let sisa = 0;
+        let tipeTeks = "Full";
+        
+        if(selectedPayType === 'dp') {
+            nominalTagihan = Math.floor(nominalAsli / 2); 
+            sisa = nominalAsli - nominalTagihan;
+            tipeTeks = "DP (Setengah)";
+        }
+
+        let formatTagihan = 'Rp ' + nominalTagihan.toLocaleString('id-ID');
+        let formatSisa = 'Rp ' + sisa.toLocaleString('id-ID');
+
+        document.getElementById('qrisTotalPrice').innerText = formatTagihan;
+        document.getElementById('payUsernameDisplay').innerText = username;
+        document.getElementById('payPasswordDisplay').innerText = password;
+        document.getElementById('payTypeDisplay').innerText = tipeTeks;
+        
+        const rowSisa = document.getElementById('rowSisaDP');
+        if (sisa > 0) {
+            document.getElementById('qrisSisaPrice').innerText = formatSisa;
+            rowSisa.style.display = 'flex';
+        } else {
+            rowSisa.style.display = 'none';
+        }
+        
+        orderModal.style.display = 'none';
+        paymentModal.style.display = 'flex';
+    }
+
+    function openBuktiModal() {
+        paymentModal.style.display = 'none';
+        document.getElementById('buktiModal').style.display = 'flex';
+    }
+
+    function kirimBukti(platform) {
+        let nominalAsli = selectedPackagePriceRaw;
+        let nominalTagihan = nominalAsli;
+        let sisaTagihan = 0;
+
+        if(selectedPayType === 'dp') {
+            nominalTagihan = Math.floor(nominalAsli / 2);
+            sisaTagihan = nominalAsli - nominalTagihan;
+        }
+
+        const newOrder = {
+            id: Date.now(),
+            username: currentUsername,
+            password: currentPassword,
+            paket: selectedPackageName,
+            hargaAsli: 'Rp ' + nominalAsli.toLocaleString('id-ID'),
+            tipeBayar: selectedPayType === 'dp' ? 'DP (Setengah)' : 'Full',
+            tagihanSekarang: 'Rp ' + nominalTagihan.toLocaleString('id-ID'),
+            sisaTagihan: sisaTagihan > 0 ? 'Rp ' + sisaTagihan.toLocaleString('id-ID') : 'Lunas',
+            status: 'pending',
+            alasan: "",
+            tanggal: new Date().toLocaleString('id-ID')
+        };
+        ordersDB.push(newOrder);
+        saveOrders();
+        
+        currentOrderId = newOrder.id;
+
+        let targetLink = "";
+        if(platform === 'Telegram') targetLink = `https://t.me/alwaysdis`; 
+        else if(platform === 'Instagram') targetLink = `https://ig.me/m/panggildisz`; 
+        window.open(targetLink, '_blank');
+
+        closeModal('buktiModal');
+        tampilkanStatusUser(newOrder);
+    }
+
+    function tampilkanStatusUser(order) {
+        const container = document.getElementById('statusUserContent');
+        
+        if (order.status === 'pending') {
+            container.innerHTML = `
+                <div class="notif-3d wait">
+                    <h2>Tunggu Owner Setujui</h2>
+                    <p>Pesanan Anda sedang dalam antrean verifikasi.</p>
+                    <p style="font-size: 0.8rem; margin-top: 15px;">JANGAN SPAM CHAT ke Admin! Mohon tunggu dengan sabar.</p>
+                </div>
+            `;
+        } else if (order.status === 'approved') {
+            let infoBayar = order.tipeBayar === 'DP (Setengah)' 
+                ? `<p style="font-size:0.85rem; color:#991b1b; margin-bottom:10px;">Status: DP. Sisa tagihan: <b>${order.sisaTagihan}</b></p>` 
+                : `<p style="font-size:0.85rem; color:#166534; margin-bottom:10px;">Status: Lunas</p>`;
+
+            container.innerHTML = `
+                <div class="notif-3d success">
+                    <h2>✅ Owner Telah Menyetujui Akun</h2>
+                    <p style="margin-bottom: 5px;">Berikut detail akun Anda:</p>
+                    <div class="pass-container" style="background: white; color: black;">
+                        <div>
+                            <small style="display:block; font-size:0.7rem; color: #666;">Username:</small>
+                            <span class="pass-text">${order.username}</span>
+                        </div>
+                        <div style="margin-left: auto; text-align: right;">
+                            <small style="display:block; font-size:0.7rem; color: #666;">Password:</small>
+                            <span class="pass-text">${order.password}</span>
+                        </div>
+                    </div>
+                    ${infoBayar}
+                    <p style="font-size: 0.75rem; margin-top: 15px; color: #991b1b; font-weight: 800; text-align: left;">
+                        Noted: Jangan bagikan data akun anda ke orang lain.
+                    </p>
+                </div>
+            `;
+        } else if (order.status === 'rejected') {
+            container.innerHTML = `
+                <div class="notif-3d reject">
+                    <h2>❌ Bukti Transfer Ditolak</h2>
+                    <p>Pesanan Anda ditolak oleh Owner.</p>
+                    <div style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 8px; margin-top: 10px;">
+                        <strong>Alasan:</strong><br>
+                        ${order.alasan}
+                    </div>
+                </div>
+            `;
+        }
+        
+        document.getElementById('statusUserModal').style.display = 'flex';
+    }
+
+    function closeStatusUserModal() {
+        document.getElementById('statusUserModal').style.display = 'none';
+    }
+
+    function checkUserStatus() {
+        if (currentOrderId === null) return;
+        const order = ordersDB.find(o => o.id === currentOrderId);
+        if (order) {
+            if (order.status !== 'pending') {
+                tampilkanStatusUser(order);
+            }
+        }
+    }
+
+    function switchOwnerTab(tabId, element) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.owner-tab').forEach(tab => tab.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        element.classList.add('active');
+    }
+
+    function renderOrders() {
+        ordersDB = safeLoadOrders();
+        const listMasuk = document.getElementById('listPesananMasuk');
+        const listRiwayat = document.getElementById('listRiwayat');
+        listMasuk.innerHTML = '';
+        listRiwayat.innerHTML = '';
+
+        let totalTransaksi = ordersDB.length;
+        let totalPending = ordersDB.filter(o => o.status === 'pending').length;
+        let totalPendapatan = 0;
+
+        ordersDB.forEach(order => {
+            let nominalMasuk = parseInt(order.tagihanSekarang.replace(/[^0-9]/g, ''));
+            if(order.status === 'approved') totalPendapatan += nominalMasuk;
+
+            let statusBadge = order.status === 'pending' ? '<span class="status-badge status-pending">Menunggu Cek</span>' : 
+                              order.status === 'approved' ? '<span class="status-badge status-approved">Disetujui</span>' : 
+                              '<span class="status-badge status-rejected">Ditolak</span>';
+            
+            let infoDP = order.tipeBayar === 'DP (Setengah)' 
+                ? `<p style="color:#991b1b; font-weight:bold; font-size:0.8rem; margin-top:5px;">[DP] Masuk: ${order.tagihanSekarang} | Sisa: ${order.sisaTagihan}</p>` 
+                : `<p style="color:#166534; font-weight:bold; font-size:0.8rem; margin-top:5px;">[FULL] Lunas: ${order.tagihanSekarang}</p>`;
+
+            let passHTML = `
+                <div class="pass-container" style="margin-top: 10px;">
+                    <div style="flex:1;">
+                        <small style="font-size:0.7rem;">Username:</small><br>
+                        <span class="pass-text">${order.username}</span>
+                    </div>
+                    <div style="flex:1;">
+                        <small style="font-size:0.7rem;">Password:</small><br>
+                        <span class="pass-text" id="pass-${order.id}" style="letter-spacing: 2px;">••••••</span>
+                    </div>
+                    <button class="eye-btn" onclick="togglePass(${order.id}, '${order.password}')" id="eye-${order.id}">👁️</button>
+                </div>
+            `;
+
+            let actionHTML = order.status === 'pending' ? `
+                <div class="action-btns" style="display:flex;gap:10px;align-items:stretch;">
+                    <button class="btn btn-danger" style="flex:1;order:1;" onclick="openRejectModal(${order.id})">Tolak</button>
+                    <button class="btn btn-success" style="flex:1;order:2;" onclick="updateStatus(${order.id}, 'approved')">Setujui</button>
+                </div>
+            ` : '';
+
+            let itemHTML = order.status === 'pending' ? `
+                <div class="order-item">
+                    <h4>Verifikasi User ${statusBadge}</h4>
+                    <p><b>Akun:</b> ${order.username} | <b>Pass:</b> ${order.password}</p>
+                    <p><b>Paket:</b> ${order.paket} (${order.hargaAsli})</p>
+                    ${infoDP}
+                    <p style="margin-top:5px; font-size:0.75rem;"><b>Waktu:</b> ${order.tanggal}</p>
+                    ${actionHTML}
+                </div>
+            ` : `
+                <div class="order-item">
+                    <h4>@${order.username} ${statusBadge}</h4>
+                    <p>Paket: <b>${order.paket}</b> (${order.hargaAsli})<br>Waktu: ${order.tanggal}</p>
+                    ${infoDP}
+                    ${passHTML}
+                </div>
+            `;
+
+            if(order.status === 'pending') {
+                listMasuk.innerHTML += itemHTML;
+            } else {
+                listRiwayat.innerHTML += itemHTML;
+            }
+        });
+
+        if(listMasuk.innerHTML === '') listMasuk.innerHTML = '<p style="text-align:center; color:var(--gray-text);">Belum ada pesanan masuk.</p>';
+        if(listRiwayat.innerHTML === '') listRiwayat.innerHTML = '<p style="text-align:center; color:var(--gray-text);">Belum ada riwayat transaksi.</p>';
+
+        document.getElementById('statTotal').innerText = totalTransaksi;
+        document.getElementById('statPending').innerText = totalPending;
+        document.getElementById('statIncome').innerText = 'Rp ' + totalPendapatan.toLocaleString('id-ID');
+    }
+
+    function togglePass(id, realPass) {
+        const el = document.getElementById('pass-' + id);
+        const btn = document.getElementById('eye-' + id);
+        if (el.innerText === '••••••') {
+            el.innerText = realPass;
+            btn.innerText = '🙈';
+        } else {
+            el.innerText = '••••••';
+            btn.innerText = '👁️';
+        }
+    }
+
+    function updateStatus(orderId, newStatus) {
+        const orderIndex = ordersDB.findIndex(o => o.id === orderId);
+        if(orderIndex !== -1) {
+            ordersDB[orderIndex].status = newStatus;
+            saveOrders();
+            renderOrders(); 
+        }
+    }
+
+    // Logika Tolak Pesanan (Ditambahin Default Alasan)
+    function openRejectModal(orderId) {
+        rejectTargetId = orderId;
+        // Menambahkan default text alasan penolakan
+        document.getElementById('inputAlasanTolak').value = 'Karena tidak memenuhi syarat dari Owner.'; 
+        document.getElementById('rejectModal').style.display = 'flex';
+    }
+
+    function prosesTolak() {
+        const alasan = document.getElementById('inputAlasanTolak').value;
+        if(!alasan) { showAlert('Peringatan', 'Alasan penolakan wajib diisi!'); return; }
+
+        const orderIndex = ordersDB.findIndex(o => o.id === rejectTargetId);
+        if(orderIndex !== -1) {
+            ordersDB[orderIndex].status = 'rejected';
+            ordersDB[orderIndex].alasan = alasan; 
+            saveOrders();
+            
+            closeModal('rejectModal');
+            renderOrders(); 
+        }
+    }
+
+    function showAlert(title, message) {
+        document.getElementById('alertTitle').innerText = title;
+        document.getElementById('alertMessage').innerText = message;
+        document.getElementById('customAlert').style.display = 'flex';
+    }
+    function closeAlert() { document.getElementById('customAlert').style.display = 'none'; }
+    function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+    
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-overlay')) event.target.style.display = 'none';
+        if (event.target.classList.contains('custom-alert-overlay')) event.target.style.display = 'none';
+    }
+
+    function ownerLogout() {
+        localStorage.removeItem('xync_owner_remembered');
+        showPage('userPage');
+        showAlert('Logout Owner', 'Sesi Owner di perangkat/browser ini telah dihapus.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('xync_owner_remembered') === '1') showPage('ownerDashboardPage');
+    });
+
+    function toggleFaq(element) {
+        const item = element.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+    }
+</script>
+
+</body>
+  </html>
